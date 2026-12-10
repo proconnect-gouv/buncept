@@ -1,3 +1,4 @@
+import type { Page } from "../protocol";
 import {
   act,
   check,
@@ -26,9 +27,7 @@ const page = {
   see_element,
   title: () => document.title,
   url: () => location.href,
-};
-
-export type Page = typeof page;
+} satisfies Page;
 
 declare global {
   interface Window {

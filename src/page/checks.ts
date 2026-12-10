@@ -1,4 +1,4 @@
-import type { ActOutcome, Kind, Locator } from "../protocol";
+import type { Action, ActOutcome, Kind, Locator } from "../protocol";
 import { find } from "./find";
 import { loaded } from "./loaded";
 import { normalize } from "./normalize";
@@ -58,11 +58,9 @@ const actions = {
     },
   },
 } as const satisfies Record<
-  string,
+  Action,
   { kind: Kind; run: (element: Element) => void }
 >;
-
-export type Action = keyof typeof actions;
 
 export function act(
   action: Action,
