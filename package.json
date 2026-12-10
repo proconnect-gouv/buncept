@@ -16,8 +16,10 @@
     "!src/**/tsconfig*.json"
   ],
   "scripts": {
+    "docs:build": "bun build docs/index.html --outdir _site",
+    "docs:dev": "bun docs/index.html",
     "test": "bun test",
-    "typecheck": "tsc --build src"
+    "typecheck": "tsc --build src docs"
   },
   "devDependencies": {
     "@tsconfig/bun": "1.0.11",

@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "lib": ["DOM", "ESNext"],
+    "outDir": "../node_modules/.cache/tsc/docs",
+    "types": ["bun"]
+  },
+  "extends": "../src/tsconfig.domain.json",
+  "include": ["."],
+  "references": [{ "path": "../src/buncept" }]
+}

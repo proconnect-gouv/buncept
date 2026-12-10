@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Browser scenarios that read like sentences, on Bun's test runner."
+    />
+    <title>buncept: browser scenarios that read like sentences</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#start">Skip to the guide</a>
+    <header>
+      <nav aria-label="Guide">
+        <a class="brand" href="#top">buncept</a>
+        <ul>
+          <li><a href="#start">Start</a></li>
+          <li><a href="#steps">Steps</a></li>
+          <li><a href="#locators">Locators</a></li>
+          <li>
+            <a href="https://github.com/proconnect-gouv/buncept">GitHub</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="title">
+        <div class="intro">
+          <h1 id="title">Browser tests that read like <em>sentences</em>.</h1>
+          <p class="lede">
+            <strong>buncept</strong> gives your <code>bun test</code> suite an
+            actor, <code>I</code>, that drives a real Chrome through
+            <code>Bun.WebView</code>. Write what a user does; each step becomes
+            its own test, so a scenario needs no <code>await</code> and its
+            report reads aloud.
+          </p>
+        </div>
+        <div class="pair">
+          <figure>
+            <figcaption>You write</figcaption>
+            <pre><code id="first_example"></code></pre>
+          </figure>
+          <figure>
+            <figcaption>
+              <span><code>bun test</code> reports</span>
+            </figcaption>
+            <ol id="first_report" class="report"></ol>
+          </figure>
+        </div>
+      </section>
+
+      <section id="start" aria-labelledby="start_title">
+        <h2 id="start_title">Start in a minute</h2>
+        <ol class="recipe">
+          <li>
+            <h3>Install</h3>
+            <figure>
+              <figcaption>terminal</figcaption>
+              <pre><code>bun add --dev buncept</code></pre>
+            </figure>
+            <p>
+              Steps drive Chrome, so Chrome must be on the machine. On a
+              headless CI runner, start a display server such as Xvfb first.
+            </p>
+          </li>
+          <li>
+            <h3>Write a scenario</h3>
+            <p>
+              Copy the scenario above into a <code>.feature.test.ts</code> file.
+              Start your app in <code>beforeAll</code>, stop it in
+              <code>afterAll</code>, and point <code>config.url</code> at it:
+              <code>I.amOnPage</code> resolves paths against that URL. Here
+              <code>./app</code> does all three for a small fixture page.
+            </p>
+          </li>
+          <li>
+            <h3>Run it</h3>
+            <figure>
+              <figcaption>terminal</figcaption>
+              <pre><code>bun test</code></pre>
+            </figure>
+            <p>
+              A failing step names itself, says why, gives the page URL and
+              title, and points back at its line in your file. The steps after
+              it are reported as skipped.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="steps" aria-labelledby="steps_title">
+        <h2 id="steps_title">Steps</h2>
+        <p>
+          Every step is a method of <code>I</code>, named the way you would say
+          it.
+        </p>
+        <div class="groups">
+          <section aria-labelledby="act_title">
+            <h3 id="act_title">Act</h3>
+            <p>Go somewhere, then do what a user does.</p>
+            <dl id="act_steps"></dl>
+          </section>
+          <section aria-labelledby="check_title">
+            <h3 id="check_title">Check</h3>
+            <p>
+              Checks retry until they pass or <code>config.timeout</code> (10
+              seconds by default) runs out.
+            </p>
+            <dl id="check_steps"></dl>
+          </section>
+          <section aria-labelledby="scope_title">
+            <h3 id="scope_title">Scope</h3>
+            <p>Narrow every inner step to one part of the page.</p>
+            <dl id="scope_steps"></dl>
+          </section>
+        </div>
+      </section>
+
+      <section id="locators" aria-labelledby="locators_title">
+        <h2 id="locators_title">Locators</h2>
+        <p>
+          A string is matched the way a user reads the page. An object is
+          strict.
+        </p>
+        <div class="table">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">You write</th>
+                <th scope="col">buncept finds</th>
+              </tr>
+            </thead>
+            <tbody id="locators_table"></tbody>
+          </table>
+        </div>
+        <figure>
+          <figcaption>locators.feature.test.ts</figcaption>
+          <pre><code id="locators_example"></code></pre>
+        </figure>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Every example on this page runs in buncept's own test suite. MIT
+        licensed.
+      </p>
+      <p>
+        Built on the shoulders of
+        <a href="https://codecept.io/">CodeceptJS</a>, whose
+        <code>Scenario</code> and <code>I</code> API, step names and locator
+        rules buncept borrows, and
+        <a href="https://bun.com/docs/runtime/webview">Bun.WebView</a>, which
+        drives the real Chrome behind every step.
+      </p>
+    </footer>
+    <p id="copy_status" class="visually_hidden" role="status"></p>
+  </body>
+</html>
