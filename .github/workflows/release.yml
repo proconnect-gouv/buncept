@@ -66,7 +66,7 @@ jobs:
         uses: proconnect-gouv/release-action/publish@ffe474135b937f37bae43a37dfba6c999b1f544a # v1.3.2
       - name: ⚙️ Setup Node
         if: steps.publish.outputs.published == 'true'
-        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
           registry-url: https://registry.npmjs.org
