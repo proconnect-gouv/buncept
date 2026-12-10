@@ -1,5 +1,12 @@
 # buncept
 
+[![npm](https://img.shields.io/npm/v/buncept)](https://www.npmjs.com/package/buncept)
+[![CI](https://github.com/proconnect-gouv/buncept/actions/workflows/ci.yml/badge.svg)](https://github.com/proconnect-gouv/buncept/actions/workflows/ci.yml)
+[![Guide](https://github.com/proconnect-gouv/buncept/actions/workflows/pages.yml/badge.svg)](https://proconnect-gouv.github.io/buncept/)
+[![License: MIT](https://img.shields.io/github/license/proconnect-gouv/buncept)](LICENSE)
+[![Runtime: Bun](https://img.shields.io/badge/runtime-Bun-black?logo=bun)](https://bun.com/docs/runtime/webview)
+[![API: CodeceptJS](https://img.shields.io/badge/API-CodeceptJS-6b4fbb)](https://codecept.io/)
+
 🎭 Browser tests that read like sentences, on Bun's test runner.
 
 Read the guide, where every example runs in this repo's test suite: https://proconnect-gouv.github.io/buncept/
