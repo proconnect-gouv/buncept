@@ -1,7 +1,7 @@
 {
   "name": "buncept",
   "version": "1.0.0",
-  "description": "Gherkin-style browser scenarios on Bun's test runner",
+  "description": "🎭 CodeceptJS like API over Bun.WebView",
   "license": "MIT",
   "repository": {
     "type": "git",
