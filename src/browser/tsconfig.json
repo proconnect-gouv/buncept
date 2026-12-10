@@ -6,5 +6,5 @@
   },
   "extends": "../tsconfig.domain.json",
   "include": ["."],
-  "references": [{ "path": "../page" }, { "path": "../protocol" }]
+  "references": [{ "path": "../protocol" }]
 }

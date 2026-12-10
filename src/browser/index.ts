@@ -1,6 +1,4 @@
-import type { Action } from "../page/checks";
-import type { Page } from "../page/index";
-import type { Locator } from "../protocol";
+import type { Action, Locator, Page } from "../protocol";
 import { config } from "./config";
 
 //
