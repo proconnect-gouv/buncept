@@ -1,0 +1,11 @@
+{
+  "files": [],
+  "include": [],
+  "references": [
+    { "path": "./browser" },
+    { "path": "./buncept" },
+    { "path": "./page" },
+    { "path": "./protocol" },
+    { "path": "./scenario" }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "lib": ["DOM", "ESNext"],
+    "outDir": "../../node_modules/.cache/tsc/page",
+    "types": []
+  },
+  "extends": "../tsconfig.domain.json",
+  "include": ["."],
+  "references": [{ "path": "../protocol" }]
+}

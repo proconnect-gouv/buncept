@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "lib": ["ESNext"],
+    "outDir": "../../node_modules/.cache/tsc/scenario",
+    "types": ["bun"]
+  },
+  "extends": "../tsconfig.domain.json",
+  "include": ["."],
+  "references": [{ "path": "../browser" }, { "path": "../protocol" }]
+}
