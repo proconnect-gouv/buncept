@@ -42,6 +42,23 @@ Scenario("pressKeyUntilFocused tabs to the named element", ({ I }) => {
   I.seeFocused("Second");
 });
 
+test("the failure report lists the page's elements as locators name them", async () => {
+  const view = new Bun.WebView({
+    backend: { type: "chrome", argv: ["--no-sandbox"] },
+  });
+  try {
+    const browser = await create_browser(view);
+    await browser.navigate(config.url);
+    const report = await browser.page_report();
+    expect(report).toContain(`Page: ${config.url}/ — "Fixture"`);
+    expect(report).toContain(`  textbox "Email"\n`);
+    expect(report).toContain(`  textbox "" placeholder "Filtrer…"\n`);
+    expect(report).toContain(`  button "Menu"\n`);
+  } finally {
+    view.close();
+  }
+});
+
 test("click fails on an element another one is painted over", async () => {
   const view = new Bun.WebView({
     backend: { type: "chrome", argv: ["--no-sandbox"] },

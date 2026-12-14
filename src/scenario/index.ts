@@ -61,7 +61,7 @@ function create_actor(scenario: { browser: Browser; failed_step?: string }) {
             scenario.failed_step = label;
             const reason =
               error instanceof Error ? error.message : String(error);
-            site.message = `${label}\n${reason}\n${await scenario.browser.page_line()}`;
+            site.message = `${label}\n${reason}\n${await scenario.browser.page_report()}`;
             throw site;
           }
         },
