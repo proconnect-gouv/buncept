@@ -7,6 +7,12 @@ import type { Locator } from "../protocol";
 
 export type Actor = ReturnType<typeof create_actor>;
 
+// bun kills a test after 5s by default, before a step's own waits end and
+// before it can report the page: a step chains up to three
+// `config.timeout` waits (checkOption), then the report needs its margin.
+const STEP_WAITS = 3;
+const REPORT_MARGIN = 5_000;
+
 // https://codecept.io/basics/#writing-tests
 export function Scenario(title: string, body: (context: { I: Actor }) => void) {
   describe.serial(title, () => {
@@ -38,7 +44,7 @@ function create_actor(scenario: { browser: Browser; failed_step?: string }) {
   const step = <A extends unknown[]>(
     name: string,
     run: (browser: Browser, scopes: Locator[], ...args: A) => Promise<void>,
-    timeout?: number | ((args: A) => number),
+    timeout?: (args: A) => number,
   ) =>
     function call(...args: A) {
       // Re-point failures at the test line that called the step
@@ -65,7 +71,7 @@ function create_actor(scenario: { browser: Browser; failed_step?: string }) {
             throw site;
           }
         },
-        typeof timeout === "function" ? timeout(args) : timeout,
+        (timeout?.(args) ?? STEP_WAITS * config.timeout) + REPORT_MARGIN,
       );
     };
 
