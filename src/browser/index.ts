@@ -134,11 +134,13 @@ export async function create_browser(view: Bun.WebView) {
       }
       await settle();
     },
-    async page_line() {
+    async page_report() {
       const title = await evaluate(call("title")).catch(() => null);
-      return title === null
-        ? `Page: ${view.url}`
-        : `Page: ${view.url} — "${title}"`;
+      const outline = await evaluate(call("outline")).catch(() => []);
+      return [
+        title === null ? `Page: ${view.url}` : `Page: ${view.url} — "${title}"`,
+        ...outline.map((line) => `  ${line}`),
+      ].join("\n");
     },
     async press(key: string) {
       await ready();

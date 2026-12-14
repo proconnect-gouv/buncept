@@ -9,6 +9,7 @@ import {
   see_element,
 } from "./checks";
 import { install_inflight, loaded } from "./loaded";
+import { outline } from "./outline";
 
 //
 
@@ -23,6 +24,7 @@ const page = {
   field_value,
   focused,
   loaded,
+  outline,
   see,
   see_element,
   title: () => document.title,

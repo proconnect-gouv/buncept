@@ -22,6 +22,7 @@ export type Page = {
   field_value: (scopes: Locator[], field: Locator) => string | undefined;
   focused: (scopes: Locator[], locator: Locator) => true | string | null;
   loaded: () => boolean;
+  outline: () => string[];
   see: (scopes: Locator[], text: string) => boolean;
   see_element: (scopes: Locator[], locator: Locator) => boolean;
   title: () => string;

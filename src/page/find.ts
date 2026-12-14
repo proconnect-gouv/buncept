@@ -1,6 +1,32 @@
 import type { Kind, Locator } from "../protocol";
 import { normalize } from "./normalize";
 
+// The roles `{ role }` locators know without an explicit `role` attribute
+export const ROLE_SELECTORS: Record<string, string> = {
+  button: "button, input[type=button], input[type=submit]",
+  checkbox: "input[type=checkbox]",
+  combobox: "select",
+  dialog: "dialog",
+  heading: "h1, h2, h3, h4, h5, h6",
+  link: "a[href]",
+  radio: "input[type=radio]",
+  row: "tr",
+  textbox: "input:not([type]), input[type=text], input[type=email], textarea",
+};
+
+export const accessible_name = (element: Element) =>
+  [
+    element.getAttribute("aria-label"),
+    Array.from((element as HTMLInputElement).labels ?? [])
+      .map((label) => label.textContent)
+      .join(" "),
+    element.textContent,
+    element.getAttribute("title"),
+    (element as HTMLInputElement).value,
+  ]
+    .map(normalize)
+    .find(Boolean) ?? "";
+
 // Resolves a locator inside the `scopes` chain, the way CodeceptJS does for
 // click and fillField, plus a last-resort click on any visible text.
 // `kind: "text"` with a null locator returns the innermost scope itself.
@@ -28,41 +54,17 @@ export function find(
   ): Element | null => {
     if (typeof locator !== "string") {
       if ("role" in locator) {
-        const implicit_role_selectors: Record<string, string> = {
-          button: "button, input[type=button], input[type=submit]",
-          checkbox: "input[type=checkbox]",
-          combobox: "select",
-          dialog: "dialog",
-          heading: "h1, h2, h3, h4, h5, h6",
-          link: "a[href]",
-          radio: "input[type=radio]",
-          row: "tr",
-          textbox:
-            "input:not([type]), input[type=text], input[type=email], textarea",
-        };
         const selector = [
           `[role="${locator.role}"]`,
-          implicit_role_selectors[locator.role],
+          ROLE_SELECTORS[locator.role],
         ]
           .filter(Boolean)
           .join(", ");
-        const name = (element: Element) =>
-          [
-            element.getAttribute("aria-label"),
-            Array.from((element as HTMLInputElement).labels ?? [])
-              .map((label) => label.textContent)
-              .join(" "),
-            element.textContent,
-            element.getAttribute("title"),
-            (element as HTMLInputElement).value,
-          ]
-            .map(normalize)
-            .find(Boolean) ?? "";
         return (
           all(root, selector).find(
             (element) =>
               locator.name === undefined ||
-              name(element) === normalize(locator.name),
+              accessible_name(element) === normalize(locator.name),
           ) ?? null
         );
       }
