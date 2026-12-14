@@ -11,6 +11,10 @@
 
 Read the guide, where every example runs in this repo's test suite: https://proconnect-gouv.github.io/buncept/
 
+## AI coding agents
+
+The package ships an agent skill in `skills/buncept/`. Copy or symlink that folder into your coding agent's skills directory (`.claude/skills/` reaches Claude Code, omp and opencode).
+
 ## Credits
 
 - [CodeceptJS](https://codecept.io/): buncept borrows its `Scenario` and `I` actor API, its step names and its locator rules.
