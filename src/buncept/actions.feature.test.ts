@@ -54,6 +54,9 @@ test("the failure report lists the page's elements as locators name them", async
     expect(report).toContain(`  textbox "Email"\n`);
     expect(report).toContain(`  textbox "" placeholder "Filtrer…"\n`);
     expect(report).toContain(`  button "Menu"\n`);
+    const screenshot = report.match(/\nScreenshot: (.+\.png)$/)?.[1];
+    const png = await Bun.file(screenshot ?? "").bytes();
+    expect([...png.subarray(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47]);
   } finally {
     view.close();
   }
