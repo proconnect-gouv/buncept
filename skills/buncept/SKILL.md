@@ -9,7 +9,7 @@ buncept puts the CodeceptJS `Scenario` and `I` API on `bun test` and Bun.WebView
 
 ## 1. Point buncept at the app
 
-Set `config.url` (the base for `I.amOnPage`) in a `beforeAll`, and `config.timeout` (ms each step retries, default `10_000`) only when the app is slower. `config` is the whole configuration: a plain object exported by "buncept".
+Set `config.url` (the base for `I.amOnPage`) in a `beforeAll`, and `config.timeout` (ms each step retries, default `1_000`) only when the app is slower. `config` is the whole configuration: a plain object exported by "buncept".
 
 Done when every test file sets `config.url` before its first `Scenario` runs.
 

@@ -1,4 +1,4 @@
 export const config: {
   url: string;
   timeout: number;
-} = { url: "", timeout: 10_000 };
+} = { url: "", timeout: 1_000 };
