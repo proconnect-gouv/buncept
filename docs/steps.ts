@@ -30,6 +30,11 @@ export const steps = {
   seeElement: ["check", "locator", "The element is visible."],
   seeFocused: ["check", "locator", "The element has keyboard focus."],
   seeInCurrentUrl: ["check", "part", "The URL contains `part`."],
+  seeNumberOfVisibleElements: [
+    "check",
+    "locator, count",
+    "Exactly `count` elements match `locator` and are visible.",
+  ],
   seeTitleEquals: ["check", "title", "The page title is exactly `title`."],
   wait: ["act", "seconds", "Pause for `seconds`."],
   within: [

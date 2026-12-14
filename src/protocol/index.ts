@@ -3,6 +3,9 @@
 export type Locator =
   string | { css: string } | { role: string; name?: string } | { row: string };
 
+// The locators that name an exact set of elements, so they can be counted
+export type StrictLocator = Exclude<Locator, string> | `~${string}`;
+
 export type Kind = "click" | "field" | "text";
 
 export type Action = "click" | "select_field";
@@ -19,6 +22,7 @@ export type Page = {
   act: (action: Action, scopes: Locator[], locator: Locator) => ActOutcome;
   check: (scopes: Locator[], field: Locator) => "element not found" | "ok";
   checked: (scopes: Locator[], field: Locator) => boolean | undefined;
+  count_visible: (scopes: Locator[], locator: StrictLocator) => number;
   field_value: (scopes: Locator[], field: Locator) => string | undefined;
   focused: (scopes: Locator[], locator: Locator) => true | string | null;
   loaded: () => boolean;

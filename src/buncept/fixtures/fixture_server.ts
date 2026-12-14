@@ -65,6 +65,9 @@ export function start_fixtures() {
           <tr><td>Raphael</td><td><button>Menu</button></td></tr>
         </table>
         <details><summary>👥 2 membres</summary><p>Marie</p></details>
+        <div aria-label="Modale" hidden></div>
+        <div aria-label="Modale" style="display: none">closed</div>
+        <div aria-label="Modale">open</div>
         <a aria-label="Open Richard" href="#richard">→</a>
         <button title="Copier"><svg aria-hidden="true"></svg></button>
         <label><input type="checkbox" id="notify"> Notify Jean</label>

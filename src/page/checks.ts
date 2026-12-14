@@ -1,5 +1,11 @@
-import type { Action, ActOutcome, Kind, Locator } from "../protocol";
-import { find } from "./find";
+import type {
+  Action,
+  ActOutcome,
+  Kind,
+  Locator,
+  StrictLocator,
+} from "../protocol";
+import { find, strict_matches, visible } from "./find";
 import { loaded } from "./loaded";
 import { normalize } from "./normalize";
 
@@ -16,8 +22,13 @@ export function field_value(scopes: Locator[], field: Locator) {
 }
 
 export function see_element(scopes: Locator[], locator: Locator) {
-  const element = find("text", locator, scopes) as HTMLElement | null;
-  return !!element && (element.offsetWidth > 0 || element.offsetHeight > 0);
+  const element = find("text", locator, scopes);
+  return !!element && visible(element);
+}
+
+export function count_visible(scopes: Locator[], locator: StrictLocator) {
+  const root = find("text", null, scopes);
+  return root ? strict_matches(root, locator).filter(visible).length : 0;
 }
 
 // true when the focused element is the one `locator` names; otherwise what
