@@ -1,3 +1,4 @@
+import { tmpdir } from "node:os";
 import type { Action, Locator, Page } from "../protocol";
 import { config } from "./config";
 
@@ -137,9 +138,17 @@ export async function create_browser(view: Bun.WebView) {
     async page_report() {
       const title = await evaluate(call("title")).catch(() => null);
       const outline = await evaluate(call("outline")).catch(() => []);
+      const screenshot = `${tmpdir()}/buncept-${crypto.randomUUID()}.png`;
+      const saved = await serial(() => view.screenshot())
+        .then((png) => Bun.write(screenshot, png))
+        .then(
+          () => true,
+          () => false,
+        );
       return [
         title === null ? `Page: ${view.url}` : `Page: ${view.url} — "${title}"`,
         ...outline.map((line) => `  ${line}`),
+        ...(saved ? [`Screenshot: ${screenshot}`] : []),
       ].join("\n");
     },
     async press(key: string) {
