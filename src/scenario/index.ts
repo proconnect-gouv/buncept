@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { call, create_browser, type Browser } from "../browser";
 import { config } from "../browser/config";
-import type { Locator } from "../protocol";
+import type { Locator, StrictLocator } from "../protocol";
 
 //
 
@@ -159,6 +159,16 @@ function create_actor(scenario: { browser: Browser; failed_step?: string }) {
         (href) => href.includes(part),
         call("url"),
       ),
+    ),
+    // https://codecept.io/web-api/#seenumberofvisibleelements
+    seeNumberOfVisibleElements: step(
+      "see number of visible elements",
+      (browser, scopes, locator: StrictLocator, count: number) =>
+        browser.until(
+          `${JSON.stringify(locator)} is not visible ${count} times`,
+          (seen) => seen === count,
+          call("count_visible", scopes, locator),
+        ),
     ),
     // https://codecept.io/web-api/#seetitleequals
     seeTitleEquals: step("see title equals", (browser, _, title: string) =>

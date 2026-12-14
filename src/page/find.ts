@@ -1,4 +1,4 @@
-import type { Kind, Locator } from "../protocol";
+import type { Kind, Locator, StrictLocator } from "../protocol";
 import { normalize } from "./normalize";
 
 // The roles `{ role }` locators know without an explicit `role` attribute
@@ -27,6 +27,34 @@ export const accessible_name = (element: Element) =>
     .map(normalize)
     .find(Boolean) ?? "";
 
+export const visible = (element: Element) =>
+  (element as HTMLElement).offsetWidth > 0 ||
+  (element as HTMLElement).offsetHeight > 0;
+
+// Every element a strict locator names, in document order
+export function strict_matches(root: Element, locator: StrictLocator) {
+  const all = (selector: string) => Array.from(root.querySelectorAll(selector));
+  if (typeof locator === "string") {
+    const label = normalize(locator.slice(1));
+    return all("[aria-label]").filter(
+      (element) => normalize(element.getAttribute("aria-label")) === label,
+    );
+  }
+  if ("css" in locator) return all(locator.css);
+  if ("role" in locator) {
+    const selector = [`[role="${locator.role}"]`, ROLE_SELECTORS[locator.role]]
+      .filter(Boolean)
+      .join(", ");
+    return all(selector).filter(
+      (element) =>
+        locator.name === undefined ||
+        accessible_name(element) === normalize(locator.name),
+    );
+  }
+  const row = normalize(locator.row);
+  return all("tr").filter((tr) => normalize(tr.textContent).includes(row));
+}
+
 // Resolves a locator inside the `scopes` chain, the way CodeceptJS does for
 // click and fillField, plus a last-resort click on any visible text.
 // `kind: "text"` with a null locator returns the innermost scope itself.
@@ -36,9 +64,6 @@ export function find(
   scopes: Locator[],
   start: Element = document.body,
 ): Element | null {
-  const visible = (element: Element) =>
-    (element as HTMLElement).offsetWidth > 0 ||
-    (element as HTMLElement).offsetHeight > 0;
   const all = (root: Element, selector: string) =>
     Array.from(root.querySelectorAll(selector));
   const innermost = (elements: Element[]) =>
@@ -52,38 +77,9 @@ export function find(
     kind: Kind,
     locator: Locator,
   ): Element | null => {
-    if (typeof locator !== "string") {
-      if ("role" in locator) {
-        const selector = [
-          `[role="${locator.role}"]`,
-          ROLE_SELECTORS[locator.role],
-        ]
-          .filter(Boolean)
-          .join(", ");
-        return (
-          all(root, selector).find(
-            (element) =>
-              locator.name === undefined ||
-              accessible_name(element) === normalize(locator.name),
-          ) ?? null
-        );
-      }
-      if ("css" in locator) return root.querySelector(locator.css);
-      const row = normalize(locator.row);
-      return (
-        all(root, "tr").find((tr) => normalize(tr.textContent).includes(row)) ??
-        null
-      );
-    }
     // CodeceptJS "~label": the element whose aria-label is exactly label
-    if (locator.startsWith("~")) {
-      const label = normalize(locator.slice(1));
-      return (
-        all(root, "[aria-label]").find(
-          (element) => normalize(element.getAttribute("aria-label")) === label,
-        ) ?? null
-      );
-    }
+    if (typeof locator !== "string" || locator.startsWith("~"))
+      return strict_matches(root, locator as StrictLocator)[0] ?? null;
     const text = normalize(locator);
     if (kind === "field") {
       const fields = all(root, "input, textarea, select");
