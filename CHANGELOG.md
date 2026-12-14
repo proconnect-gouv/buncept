@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.1.0](https://github.com/proconnect-gouv/buncept/compare/v1.0.2...v1.1.0) (2026-12-14)
+
+### Ajouté
+
+- ✨ add seeNumberOfVisibleElements ([#19](https://github.com/proconnect-gouv/buncept/issues/19)) ([6608db7](https://github.com/proconnect-gouv/buncept/commit/6608db75876825f7883451ebba12605181ec9654))
+- ✨ save a screenshot when a step fails ([#16](https://github.com/proconnect-gouv/buncept/issues/16)) ([8ca046f](https://github.com/proconnect-gouv/buncept/commit/8ca046f471002ab94bfb995e8d6cc6eefc839a31))
+- ✨ list the page's elements when a step fails ([#14](https://github.com/proconnect-gouv/buncept/issues/14)) ([c0340e0](https://github.com/proconnect-gouv/buncept/commit/c0340e099d22c4a006f014432b504378c0748f8f))
+- ✨ ship an agent skill with the package ([#13](https://github.com/proconnect-gouv/buncept/issues/13)) ([dba90d9](https://github.com/proconnect-gouv/buncept/commit/dba90d98ff3ae48288bbaaf8214c0be220de3cd8))
+
+### Corrigé
+
+- 🐛 fail a step in one second and keep its report ([#18](https://github.com/proconnect-gouv/buncept/issues/18)) ([03e5b97](https://github.com/proconnect-gouv/buncept/commit/03e5b978d5a5417ab2afa50ce6ec02a29ef46f2c))
+
+### Documentation
+
+- 📝 point the agent skill at the failure report ([#17](https://github.com/proconnect-gouv/buncept/issues/17)) ([b1b1119](https://github.com/proconnect-gouv/buncept/commit/b1b11194c3f9d1e8a5606128fc866453a1638ef0))
+
 ## [1.0.2](https://github.com/proconnect-gouv/buncept/compare/v1.0.1...v1.0.2) (2026-12-10)
 
 ### Corrigé
