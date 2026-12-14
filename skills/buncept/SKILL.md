@@ -41,6 +41,8 @@ Done when the body has no `await` and every step it calls appears in that file.
 
 Run `bun test <file>`. Read only the first failing step: every step after it fails as `skipped: step "…" failed`.
 
+Its error ends with the page as the step left it: a `Page:` line, one `role "name"` line per visible element, then a `Screenshot:` path. Take the new locator from those `role "name"` lines: a string with the name, or `{ role, name }` with both. Open the screenshot when the element is listed yet the step still fails, to see what covers or hides it.
+
 Done when `bun test` passes, or the first failure matches a cause under "Failures" below.
 
 ## Locators
